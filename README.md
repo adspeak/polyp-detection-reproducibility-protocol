@@ -10,8 +10,11 @@ multiple training seeds, size-stratified recall and a graded verdict on the 95%
 confidence interval of the mean difference. The P2 modification is the case
 under assessment, not a proposed detection method.
 
-> **Release for the revised manuscript: `v1.1.0`.** Releases `v1.0.0` and
-> `v1.0.1` correspond to the original submission and are kept unchanged.
+> **Minor-revision release: `v1.2.0`.** This is an incremental update
+> containing Registration S2 and Registration S3.
+> Release `v1.1.0` contains the preceding revision resources.
+> Releases `v1.0.0` and `v1.0.1` correspond to the original submission.
+> All earlier releases are retained unchanged.
 
 ## Contents
 
@@ -25,6 +28,33 @@ under assessment, not a proposed detection method.
 | `results/` | Recorded per-seed results of the original (historical) batch |
 | `revision/` | Training, caching and analysis scripts of the revision (see below) |
 | `ai_disclosure/` | Original code-assistance records (see "Use of AI-assisted tools") |
+
+## Additional minor-revision analyses: v1.2.0
+
+The minor revision adds 24 training runs on LDPolypVideo
+without replacing the frozen primary comparison.
+
+- **Registration S2:** eight baseline runs at input 320.
+  The primary 640-minus-320 contrast yielded +2.79 pp
+  (paired 95% CI [-1.18, +6.75]); the secondary
+  1280-minus-320 contrast yielded +5.97 pp
+  (paired 95% CI [+2.10, +9.84]).
+- **Registration S3:** eight baseline and eight +P2 runs
+  under explicit randomness control. The small-stratum
+  difference was +0.26 pp
+  (Welch 95% CI [-6.29, +6.81]).
+
+Both analyses are exploratory at the study level.
+
+The study is a self-replication within YOLOv8s, not an
+independent validation of a general evaluation protocol.
+
+See [the v1.2.0 reproduction notes](revision/README_v1.2.0.md)
+for the scripts, frozen registrations, statistical interpretation,
+archive contents and workspace requirements.
+
+The original v1.1.0 assets remain necessary for analyses
+that reuse the original comparison arms.
 
 ## Large files: release assets of `v1.1.0`
 
@@ -84,18 +114,18 @@ study was run (`revision/env/env.sh`).
 
 | Paper item | Script |
 | --- | --- |
-| Training of all revision runs (Section 4.4) | `revision/train_paper3.py` |
+| Original revision training and S2 training (Section 4.4) | `revision/train_paper3.py` |
 | One-time inference cache (Section 4.5) | `revision/cache_predictions.py` |
 | Exact-match check of the cache against the public scripts (Section 4.5; Table S1, no. 5) | `revision/check_public_vs_cache.py` |
 | Initialisation-pairing check for the positive control and its extension (Section 4.5) | `revision/check_init_g7.py` |
 | Kvasir-SEG group-based split (Section 4.7) | `revision/prepare_kvasir_seg.py`, `revision/prepare_kvasir_v3split.py` |
-| Replication of the primary comparison; batch difference D (Section 5.2, Tables 5–6) | `revision/analysis_replication.py` |
+| Replication of the primary comparison; batch difference D (Section 5.2, Tables 6–7) | `revision/analysis_replication.py` |
 | Normal quantile–quantile plots (Fig. S1) | `revision/analysis_qq_small_stratum.py` |
 | Average precision and model cost: parameters, GFLOPs, inference time (Sections 4.4 and 5.2) | `revision/analysis_ap_cost.py` |
 | Kvasir-SEG multi-seed comparison (Section 5.3) | `revision/analysis_kvasir.py` |
 | Positive control: input resolution (Section 5.4) | `revision/analysis_positive_control.py` |
 | Positive-control extension, registration S1 (Section 5.4) | `revision/analysis_g7_planning.py`, `revision/analysis_g7_extension.py` |
-| Control configuration (Section 5.5, Table 7) | `revision/analysis_control.py` |
+| Control configuration (Section 5.5, Table 8) | `revision/analysis_control.py` |
 | Same-seed repeats (Section 5.6) | `revision/analysis_g2.py`, `revision/analysis_g2_predictions.py` |
 | Ensembles at a common operating point (Section 5.7) | `revision/analysis_ensemble_v2.py` |
 | Seed subsets (Section 5.8) | `revision/analysis_seed_subsets.py` |
@@ -134,7 +164,7 @@ frames; the training-set tercile thresholds are 1.87% and 6.31% relative box
 area. `evaluation/multiseed_eval.py` reports the three-condition rule of the
 original submission; the revised paper uses the graded verdict implemented in
 `revision/analysis_replication.py` and reports the earlier rule alongside
-(Table 7). The paper's crossover is the first crossing from candidate above
+(Table 8). The paper's crossover is the first crossing from candidate above
 to at or below baseline, as computed by `evaluation/crossover_fp_analysis.py`.
 
 ## Use of AI-assisted tools
